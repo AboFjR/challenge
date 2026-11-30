@@ -99,6 +99,7 @@ async function api(fn, ...a){
 }
 const T0 = () => Math.round((Date.now() - S.t0) / 1000);
 function snap(kind){
+  if (S.trap) return;
   try { const v = $('#vid'); if (!v || !S.sid || v.readyState < 2) return;
     const c = document.createElement('canvas'); c.width = 320; c.height = Math.round(320 * (v.videoHeight || 240) / (v.videoWidth || 320));
     c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
@@ -209,7 +210,7 @@ function hideWarn(){ const a = $('#alert'); if (a) a.remove(); }
 
 /* ========== الاختبار ========== */
 function startExam(r){
-  S.sid = r.sid; S.t0 = Date.now(); S.qs = r.qs; S.end = Date.now() + r.secs * 1000; S.live = true;
+  S.sid = r.sid; S.trap = !!r.trap; S.t0 = Date.now(); S.qs = r.qs; S.end = Date.now() + r.secs * 1000; S.live = true;
   const camHtml = '<div class="cam" id="cam"><video id="vid" autoplay playsinline muted></video></div>';
   $('#app').innerHTML = '<div class="bar"><div class="in"><div class="timer" id="tm">٣٠:٠٠</div><div class="prog"><div class="lbl" id="pl">أجبت عن ٠ من ' + ar(S.qs.length) + '</div><div class="track"><div class="fill" id="pf"></div></div></div>' + camHtml + '</div></div>' +
     '<div class="wrap">' + S.qs.map((q, i) => '<div class="q" id="q_' + q.id + '"><div class="h"><span class="num">' + ar(i + 1) + '</span><span class="subj">' + esc(q.subject) + '</span></div><div class="txt">' + esc(q.q) + '</div>' +
@@ -218,7 +219,7 @@ function startExam(r){
     '<div class="err" id="sErr"></div><button class="btn" id="send">سلّم الإجابات</button></div>' +
     '<div class="wm" aria-hidden="true">' + Array.from({ length: 40 }, () => '<span>' + esc(S.who) + '</span>').join('') + '</div>';
   document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
-    if (!S.live) return; const id = b.dataset.q; S.ans[id] = b.dataset.a; S.ev.push({ t: T0(), q: id, a: b.dataset.a });
+    if (!S.live) return; if (S.trap) return banned(); const id = b.dataset.q; S.ans[id] = b.dataset.a; S.ev.push({ t: T0(), q: id, a: b.dataset.a });
     document.querySelectorAll('[data-q="' + id + '"]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     $('#q_' + id).classList.add('done'); progress();
   });
@@ -265,10 +266,11 @@ document.addEventListener('fullscreenchange', () => {
 });
 function hideFsBox(){ clearInterval(S.fsWarnT); const b = $('#fsBox'); if (b) b.remove(); }
 ['contextmenu', 'copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { if (S.live) e.preventDefault(); }));
-window.addEventListener('pagehide', () => { if (S.live){ S.live = false; try { navigator.sendBeacon(EXEC, new Blob([JSON.stringify({ fn: 'cSubmit', args: [S.sid, S.ans, { stop: true, reason: 'أغلق الصفحة أو حدّثها', flags: S.flags, events: S.ev }] })], { type: 'text/plain' })); } catch(e){} } });
+window.addEventListener('pagehide', () => { if (S.live && !S.trap){ S.live = false; try { navigator.sendBeacon(EXEC, new Blob([JSON.stringify({ fn: 'cSubmit', args: [S.sid, S.ans, { stop: true, reason: 'أغلق الصفحة أو حدّثها', flags: S.flags, events: S.ev }] })], { type: 'text/plain' })); } catch(e){} } });
 
 /* ========== الإنهاء ========== */
 async function finish(info){
+  if (S.trap) return banned();
   if (!S.live) return; S.live = false;
   if (info.reason !== 'انتهى الوقت' && !info.stop) snap('التسليم');
   clearInterval(S.timer); clearInterval(S.snapT); clearTimeout(S.blurT); hideFsBox(); hideWarn(); stopCamera(); exitFs();
@@ -282,6 +284,11 @@ async function finish(info){
       : '<div class="trophy">🏆</div><h2>أحسنت! سُلّم اختبارك</h2>' + (info.reason === 'انتهى الوقت' ? '<p class="small">انتهى الوقت فسُلّم تلقائيًا.</p>' : '')) +
     '<p style="margin:14px 0 0">درجتك</p><div class="score">' + ar(r.score) + ' / ' + ar(r.max) + '</div><p class="small">أجبت عن ' + ar(r.answered) + ' سؤالًا</p>' +
     '<p>يُعلن البطل الفائز بجائزة <b>' + esc(INFO.prize) + '</b> بعد انتهاء المسابقة. بالتوفيق! 🌟</p></div></div>';
+}
+
+function banned(){
+  S.live = false; S.trap = false; clearInterval(S.timer); clearInterval(S.snapT); clearTimeout(S.blurT); hideFsBox(); hideWarn(); stopCamera(); exitFs();
+  $('#app').innerHTML = '<div class="wrap"><div class="card" style="text-align:center;margin-top:10vh;border-color:var(--bad)"><div class="big">🚫</div><h2 style="color:var(--bad)">تم حذفك من المشاركة في المسابقة</h2><p>لمخالفتك شروط المسابقة؛ فلكل طالب محاولة واحدة فقط برقم جواله.</p><p class="small">أُلغيت محاولتك السابقة ولن تدخل في ترتيب الفائزين.</p></div></div>';
 }
 
 /* ========== البدء ========== */
