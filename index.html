@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<title>تحدّي الطلاب الكبير</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0b1430;--bg2:#24104a;--gold:#f6c453;--gold2:#ffdf8a;--ink:#f4f1ff;--muted:#b9b3d6;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--ok:#3ddc97;--bad:#ff6b6b;--warn:#ffb648}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Cairo',Tahoma,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 80% -10%,#3b1d7a 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#0f3b6b 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;line-height:1.7;-webkit-user-select:none;user-select:none}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.hero{text-align:center;padding:26px 8px 8px;position:relative}
+.badge{display:inline-block;padding:4px 14px;border-radius:99px;background:rgba(246,196,83,.14);border:1px solid rgba(246,196,83,.45);color:var(--gold2);font-weight:700;font-size:14px;letter-spacing:.3px}
+h1{font-size:clamp(30px,8vw,52px);line-height:1.2;margin:14px 0 6px;font-weight:900;background:linear-gradient(90deg,#fff,var(--gold2),#fff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.sub{color:var(--muted);font-size:17px;margin:0}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;min-width:96px}
+.stat b{display:block;font-size:26px;color:var(--gold2);font-weight:900;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+.prize{position:relative;margin:22px auto 6px;max-width:420px;border-radius:24px;padding:22px 18px;text-align:center;background:linear-gradient(135deg,#ffd76a,#f3a712 60%,#d97706);color:#3a2300;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 18px 60px rgba(246,196,83,.35);overflow:hidden}
+.prize:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.55) 80%,transparent 90%);animation:spin 4s linear infinite}
+.prize>*{position:relative}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prize .t{font-size:15px;font-weight:700;opacity:.85}
+.prize .v{font-size:clamp(40px,12vw,64px);font-weight:900;line-height:1.1}
+.prize .n{font-size:14px;font-weight:600}
+.trophy{font-size:44px;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold);opacity:0;animation:tw 3s ease-in-out infinite}
+@keyframes tw{30%{opacity:1}60%{opacity:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0;backdrop-filter:blur(6px)}
+.card h2{margin:0 0 10px;font-size:20px}
+.rules{margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding:8px 40px 8px 0;border-bottom:1px dashed var(--line)}
+.rules li:last-child{border:0}
+.rules li:before{content:counter(r,arabic-indic);position:absolute;right:0;top:9px;width:28px;height:28px;border-radius:50%;background:rgba(246,196,83,.18);color:var(--gold2);font-weight:900;display:grid;place-items:center;font-size:14px}
+.rules b{color:#fff}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=tel]{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:17px;-webkit-user-select:text;user-select:text}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:600;cursor:pointer}
+.agree input{width:22px;height:22px;margin-top:4px;accent-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:14px 22px;font:inherit;font-weight:900;font-size:18px;cursor:pointer;color:#2b1a00;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 30px rgba(246,196,83,.3);width:100%;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;font-weight:700}
+.err{color:var(--bad);font-weight:700;min-height:1.7em;margin-top:6px}
+.small{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+/* شريط الاختبار */
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,20,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 12px}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.timer{font-size:26px;font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums;min-width:86px}
+.timer.low{color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.prog{flex:1}
+.prog .track{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.prog .fill{height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--gold));transition:width .3s}
+.prog .lbl{font-size:13px;color:var(--muted)}
+.cam{width:62px;height:62px;border-radius:50%;overflow:hidden;border:3px solid var(--ok);flex:none;background:#000;position:relative}
+.cam.warn{border-color:var(--warn)}
+.cam.bad{border-color:var(--bad)}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam.off{border-color:var(--muted);display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center}
+.alert{position:fixed;left:12px;right:12px;top:86px;z-index:40;max-width:620px;margin:0 auto;background:var(--warn);color:#2b1a00;font-weight:900;border-radius:16px;padding:12px 16px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px;margin:12px 0}
+.q.done{border-color:rgba(61,220,151,.45)}
+.q .h{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.q .num{background:rgba(255,255,255,.12);border-radius:10px;padding:0 10px;font-weight:900}
+.q .subj{font-size:12px;color:var(--gold2);border:1px solid rgba(246,196,83,.4);border-radius:99px;padding:0 10px}
+.q .txt{font-size:18px;font-weight:700;margin:4px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:block;text-align:right;width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.opt[aria-pressed=true]{background:linear-gradient(135deg,rgba(246,196,83,.35),rgba(246,196,83,.15));border-color:var(--gold);font-weight:700}
+.tf{grid-template-columns:1fr 1fr}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,8,20,.8);display:grid;place-items:center;padding:16px}
+.modal .box{max-width:460px;width:100%;background:linear-gradient(160deg,#1a1f45,#2a1556);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center}
+.big{font-size:56px;font-weight:900;color:var(--gold2);line-height:1.1}
+.score{font-size:64px;font-weight:900;line-height:1.1;background:linear-gradient(90deg,var(--gold2),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;flex-wrap:wrap;gap:40px 60px;padding:40px;align-content:flex-start;transform:rotate(-24deg) scale(1.4);opacity:.07;font-weight:900;font-size:20px;color:#fff;overflow:hidden}
+@media print{body{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = v => String(v == null ? '' : v).replace(/\d/g, d => AR[d]);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EXEC = 'https://script.google.com/macros/s/AKfycbww1JVaCVJgAZpxM7sorTuh_wFe0YAfsl6cj14brVyPBOcVXPBpoqYePRd6Kdd7sPmAQg/exec';
+async function api(fn, ...a){
+  let r; try { r = await (await fetch(EXEC, { method: 'POST', body: JSON.stringify({ fn, args: a }) })).json(); } catch(e){ throw new Error('تعذّر الاتصال بالخادم، تحقق من الإنترنت.'); }
+  if (!r.ok) throw new Error(r.e || 'خطأ'); return r.r;
+}
+const T0 = () => Math.round((Date.now() - S.t0) / 1000);
+function snap(kind){
+  try { const v = $('#vid'); if (!v || !S.sid || v.readyState < 2) return;
+    const c = document.createElement('canvas'); c.width = 320; c.height = Math.round(320 * (v.videoHeight || 240) / (v.videoWidth || 320));
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    api('cSnap', S.sid, c.toDataURL('image/jpeg', 0.6), kind).catch(() => {}); } catch(e){}
+}
+
+let INFO = { title: 'تحدّي الطلاب الكبير', prize: '٥٠ ريالًا', n: 50, mins: 30, on: true, start: 0, skew: 0 };
+const nowS = () => Date.now() + (INFO.skew || 0);
+const notYet = () => INFO.start && nowS() < INFO.start;
+let CD = null;
+const S = { t0: 0, ev: [], snapT: null, sid: null, qs: [], ans: {}, end: 0, timer: null, live: false, flags: [], stream: null, det: null, faceT: null, noFace: 0, many: 0, blurT: null, fsWarnT: null, wasFs: false, cam: 'off' };
+
+/* ========== الإعلان والشروط ========== */
+function intro(){
+  const sp = Array.from({ length: 14 }, (_, i) => '<i class="spark" style="right:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;animation-delay:' + (Math.random() * 3).toFixed(2) + 's"></i>').join('');
+  $('#app').innerHTML = '<div class="wrap">' +
+    '<div class="hero">' + sp + '<span class="badge">⚡ لطلاب أول متوسط · معهد الحرم المكي</span>' +
+    '<h1>' + esc(INFO.title) + '</h1><p class="sub">هل أنت الأقوى في الفصل؟ أثبتها في ٣٠ دقيقة!</p>' +
+    '<div class="stats"><div class="stat"><b>' + ar(INFO.n) + '</b><span>سؤال</span></div><div class="stat"><b>' + ar(INFO.mins) + '</b><span>دقيقة</span></div><div class="stat"><b>٦</b><span>مواد</span></div><div class="stat"><b>١</b><span>محاولة فقط</span></div></div>' +
+    '<div class="prize"><div class="trophy">🏆</div><div class="t">جائزة البطل</div><div class="v">' + esc(INFO.prize) + '</div><div class="n">لصاحب أعلى درجة، وعند التساوي للأسرع إنهاءً</div></div></div>' +
+    (INFO.on ? '' : '<div class="card" style="text-align:center"><b>المسابقة مغلقة الآن.</b></div>') +
+    (INFO.on && INFO.start ? '<div class="card" style="text-align:center" id="cdBox"><div class="small">يبدأ الاختبار الساعة <b>' + ar(fmtT(INFO.start)) + '</b> مساءً</div><div class="big" id="cd" style="font-variant-numeric:tabular-nums">—</div><div class="small" id="cdL">اقرأ الشروط وسجّل بياناتك، ثم انتظر بدء العدّاد</div></div>' : '') +
+    '<div class="card"><h2>📋 شروط المسابقة — اقرأها قبل الدخول</h2><ol class="rules">' +
+      '<li>' + ar(INFO.n) + ' سؤالًا <b>موضوعيًا</b> (اختيار وصح وخطأ) من مقرر أول متوسط الذي دُرس حتى الآن.</li>' +
+      '<li>المدة <b>٣٠ دقيقة</b> تبدأ لحظة الدخول، ويُسلَّم الاختبار تلقائيًا عند انتهائها.</li>' +
+      '<li><b>محاولة واحدة فقط</b> لكل رقم جوال، فلا تدخل إلا وأنت مستعد.</li>' +
+      '<li>ابقَ في صفحة الاختبار حتى تسلّم؛ <b>أي مخالفة لقواعد الاختبار توقفه فورًا</b> ويُسلَّم ما أجبت عنه، وتحديث الصفحة أو إغلاقها يُنهي محاولتك.</li>' +
+      '<li>الاختبار <b>مراقَب بالكاميرا الأمامية</b> ولا يمكن الدخول بدونها، وتُلتقط منها صور أثناء الاختبار للمراجعة، لا يطّلع عليها إلا المشرف على المسابقة، وتُحذف بعد إعلان النتيجة.</li>' +
+      '<li>اجلس في مكان هادئ ومضاء، والجهاز مشحون، والإنترنت ثابت.</li>' +
+    '</ol></div>' +
+    '<div class="card"><h2>✍️ بياناتك</h2>' +
+      '<label for="nm">اسم الطالب الثلاثي</label><input type="text" id="nm" autocomplete="name" maxlength="60" placeholder="مثال: محمد عبدالله أحمد">' +
+      '<label for="ph">رقم الجوال</label><input type="tel" id="ph" inputmode="numeric" maxlength="14" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right">' +
+      '<label class="agree"><input type="checkbox" id="ok"><span>قرأت الشروط كلها وأوافق عليها، وأعلم أن مخالفتها توقف اختباري.</span></label>' +
+      '<div class="err" id="err"></div>' +
+      '<button class="btn" id="go" disabled>أوافق، ادخل إلى التحدي ←</button>' +
+    '</div></div>';
+  clearInterval(CD); const cdTick = () => { const el = $('#cd'); if (!el) return; const l = Math.max(0, Math.round((INFO.start - nowS()) / 1000));
+    if (l > 0){ el.textContent = ar(String(Math.floor(l / 3600)).padStart(2, '0')) + ':' + ar(String(Math.floor(l % 3600 / 60)).padStart(2, '0')) + ':' + ar(String(l % 60).padStart(2, '0')); }
+    else { el.textContent = 'بدأ الاختبار! 🚀'; $('#cdL').textContent = 'ادخل الآن'; clearInterval(CD); } chk(); };
+  const chk = () => { $('#go').disabled = notYet() || !INFO.on || !$('#ok').checked || $('#nm').value.trim().length < 3 || !/^0?5\d{8}$|^(\+?966)5\d{8}$/.test(digits($('#ph').value)); };
+  ['input', 'change'].forEach(ev => { $('#nm').addEventListener(ev, chk); $('#ph').addEventListener(ev, chk); $('#ok').addEventListener(ev, chk); });
+  $('#go').onclick = ready;
+  if (INFO.start){ CD = setInterval(cdTick, 1000); cdTick(); }
+}
+const fmtT = ms => { const d = new Date(ms); return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh', hour: 'numeric', minute: '2-digit', hour12: true }).format(d).replace(/\s?[ap]m/i, ''); };
+const digits = v => String(v || '').replace(/[٠-٩]/g, d => AR.indexOf(d)).replace(/[^\d+]/g, '');
+
+/* ========== شاشة الاستعداد: تعلمه بالمدة ========== */
+function ready(){
+  const name = $('#nm').value.trim(), phone = digits($('#ph').value); S.who = name + ' · ' + phone;
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="box"><div class="trophy">⏱️</div><h2 style="margin:6px 0">جاهز يا بطل؟</h2>' +
+    '<p>مدة الاختبار</p><div class="big">٣٠ دقيقة</div><p class="small">تبدأ من لحظة الضغط على «ابدأ الآن». سيُطلب منك السماح بالكاميرا، وتنتقل الصفحة إلى ملء الشاشة.</p>' +
+    '<div class="err" id="mErr"></div><button class="btn" id="mGo">ابدأ الآن</button><div style="height:8px"></div><button class="btn ghost" id="mNo">رجوع</button></div>';
+  document.body.appendChild(m);
+  $('#mNo', m).onclick = () => m.remove();
+  $('#mGo', m).onclick = async () => {
+    const b = $('#mGo', m); b.disabled = true; b.textContent = 'جارٍ التجهيز…'; $('#mErr', m).textContent = '';
+    try { const el = document.documentElement; if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' }); } catch(e){}
+    S.wasFs = !!document.fullscreenElement;
+    const cam = await openCamera();
+    if (cam !== 'on'){ $('#mErr', m).textContent = cam === 'denied' ? 'لا يمكن الدخول دون السماح بالكاميرا. اسمح بها من إعدادات المتصفح ثم اضغط مرة أخرى.' : 'يلزم جهاز فيه كاميرا أمامية تعمل. ادخل من جوالك.'; b.disabled = false; b.textContent = 'ابدأ الآن'; exitFs(); return; }
+    try {
+      const r = await api('cStart', name, phone, navigator.userAgent);
+      m.remove(); startExam(r);
+    } catch(e){ stopCamera(); exitFs(); $('#mErr', m).textContent = e.message; b.disabled = false; b.textContent = 'ابدأ الآن'; }
+  };
+}
+function exitFs(){ try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){} }
+
+/* ========== الكاميرا والمراقب الذكي ========== */
+async function openCamera(){
+  const policyBlocks = document.featurePolicy && document.featurePolicy.allowsFeature && !document.featurePolicy.allowsFeature('camera');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || policyBlocks){ S.cam = 'unavailable'; S.flags.push('الكاميرا غير متاحة في هذا المتصفح'); return 'unavailable'; }
+  try {
+    S.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 } }, audio: false });
+    S.cam = 'on'; return 'on';
+  } catch(e){
+    if (e && (e.name === 'NotFoundError' || e.name === 'OverconstrainedError')){ S.cam = 'unavailable'; S.flags.push('لا توجد كاميرا في الجهاز'); return 'unavailable'; }
+    return 'denied';
+  }
+}
+function stopCamera(){ if (S.faceT) clearInterval(S.faceT); S.faceT = null; if (S.stream) S.stream.getTracks().forEach(t => t.stop()); S.stream = null; }
+async function startMonitor(video){
+  try {
+    const V = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+    const mp = await import(V + '/vision_bundle.mjs');
+    const fs = await mp.FilesetResolver.forVisionTasks(V + '/wasm');
+    S.det = await mp.FaceDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite' }, runningMode: 'VIDEO', minDetectionConfidence: 0.5 });
+  } catch(e){ S.flags.push('تعذّر تشغيل المراقب الذكي (بقيت الكاميرا ظاهرة)'); return; }
+  const STEP = 700;
+  S.faceT = setInterval(() => {
+    if (!S.live || !S.det || video.readyState < 2) return;
+    let n = 0; try { n = S.det.detectForVideo(video, performance.now()).detections.length; } catch(e){ return; }
+    const box = $('#cam');
+    if (n === 0){ S.noFace += STEP; S.many = 0; } else if (n > 1){ S.many += STEP; S.noFace = 0; } else { S.noFace = 0; S.many = 0; }
+    if (S.many === STEP) snap('أكثر من شخص');
+    if (S.many >= 3000){ snap('إيقاف: شخص آخر'); return stop('ظهر شخص آخر أمام الكاميرا'); }
+    if (S.noFace >= 15000) return stop('غاب وجه الطالب عن الكاميرا أكثر من ١٥ ثانية');
+    if (S.noFace >= 5000){ warn('👀 ارجع أمام الكاميرا الآن، وإلا توقف اختبارك!'); if (box) box.className = 'cam bad'; if (!S.warned){ S.warned = true; snap('غياب الوجه'); S.flags.push('غاب وجهه عن الكاميرا ٥ ثوانٍ فأكثر'); S.ev.push({ t: T0(), k: 'غياب الوجه' }); } }
+    else if (n > 1){ warn('⚠️ يظهر أكثر من شخص أمام الكاميرا!'); if (box) box.className = 'cam warn'; }
+    else if (n === 1){ if (box) box.className = 'cam'; hideWarn(); S.warned = false; }
+  }, STEP);
+}
+function warn(t){ let a = $('#alert'); if (!a){ a = document.createElement('div'); a.id = 'alert'; a.className = 'alert'; document.body.appendChild(a); } a.textContent = t; }
+function hideWarn(){ const a = $('#alert'); if (a) a.remove(); }
+
+/* ========== الاختبار ========== */
+function startExam(r){
+  S.sid = r.sid; S.t0 = Date.now(); S.qs = r.qs; S.end = Date.now() + r.secs * 1000; S.live = true;
+  const camHtml = '<div class="cam" id="cam"><video id="vid" autoplay playsinline muted></video></div>';
+  $('#app').innerHTML = '<div class="bar"><div class="in"><div class="timer" id="tm">٣٠:٠٠</div><div class="prog"><div class="lbl" id="pl">أجبت عن ٠ من ' + ar(S.qs.length) + '</div><div class="track"><div class="fill" id="pf"></div></div></div>' + camHtml + '</div></div>' +
+    '<div class="wrap">' + S.qs.map((q, i) => '<div class="q" id="q_' + q.id + '"><div class="h"><span class="num">' + ar(i + 1) + '</span><span class="subj">' + esc(q.subject) + '</span></div><div class="txt">' + esc(q.q) + '</div>' +
+      (q.type === 'tf' ? '<div class="opts tf"><button class="opt" data-q="' + q.id + '" data-a="TRUE" aria-pressed="false">✔ صح</button><button class="opt" data-q="' + q.id + '" data-a="FALSE" aria-pressed="false">✘ خطأ</button></div>'
+        : '<div class="opts">' + q.options.map((o, k) => '<button class="opt" data-q="' + q.id + '" data-a="' + k + '" aria-pressed="false">' + esc(o) + '</button>').join('') + '</div>') + '</div>').join('') +
+    '<div class="err" id="sErr"></div><button class="btn" id="send">سلّم الإجابات</button></div>' +
+    '<div class="wm" aria-hidden="true">' + Array.from({ length: 40 }, () => '<span>' + esc(S.who) + '</span>').join('') + '</div>';
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (!S.live) return; const id = b.dataset.q; S.ans[id] = b.dataset.a; S.ev.push({ t: T0(), q: id, a: b.dataset.a });
+    document.querySelectorAll('[data-q="' + id + '"]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    $('#q_' + id).classList.add('done'); progress();
+  });
+  $('#send').onclick = confirmSend;
+  if (S.cam === 'on'){ const v = $('#vid'); v.srcObject = S.stream; v.play().catch(() => {}); S.stream.getVideoTracks()[0].onended = () => stop('أُطفئت الكاميرا أثناء الاختبار'); startMonitor(v); }
+  tick(); S.timer = setInterval(tick, 500);
+  setTimeout(() => snap('بداية الاختبار'), 2500); S.snapT = setInterval(() => snap('دورية'), 30000);
+  window.scrollTo(0, 0);
+}
+function progress(){ const n = Object.keys(S.ans).length; $('#pl').textContent = 'أجبت عن ' + ar(n) + ' من ' + ar(S.qs.length); $('#pf').style.width = (n * 100 / S.qs.length) + '%'; }
+function tick(){
+  const left = Math.max(0, Math.round((S.end - Date.now()) / 1000));
+  const t = $('#tm'); if (t){ t.textContent = ar(Math.floor(left / 60)) + ':' + ar(String(left % 60).padStart(2, '0')); t.classList.toggle('low', left <= 120); }
+  if (left <= 0 && S.live) finish({ reason: 'انتهى الوقت' });
+}
+function confirmSend(){
+  const left = S.qs.length - Object.keys(S.ans).length;
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="box"><h2>تسليم الإجابات؟</h2><p>' + (left ? 'بقي <b>' + ar(left) + '</b> سؤالًا دون إجابة.' : 'أجبت عن الأسئلة كلها 👏') + '</p><p class="small">لا يمكن الرجوع بعد التسليم.</p><button class="btn" id="cY">نعم، سلّم</button><div style="height:8px"></div><button class="btn ghost" id="cN">أكمل الإجابة</button></div>';
+  document.body.appendChild(m);
+  $('#cN', m).onclick = () => m.remove();
+  $('#cY', m).onclick = () => { m.remove(); finish({}); };
+}
+
+/* ========== المخالفات ========== */
+function stop(reason){ if (!S.live) return; S.ev.push({ t: T0(), k: 'إيقاف: ' + reason }); finish({ stop: true, reason }); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.live) stop('خرج من صفحة الاختبار (تبويب آخر أو تصغير المتصفح)'); });
+window.addEventListener('blur', () => { if (!S.live) return; clearTimeout(S.blurT); S.blurT = setTimeout(() => { if (S.live && !document.hasFocus()) stop('انتقل إلى نافذة أو برنامج آخر'); }, 2500); });
+window.addEventListener('focus', () => { if (S.live && S.blurT){ S.ev.push({ t: T0(), k: 'فقد التركيز لحظة ثم رجع' }); snap('رجوع بعد فقد التركيز'); } clearTimeout(S.blurT); S.blurT = null; });
+/* منع تصوير الشاشة قدر ما يسمح به المتصفح */
+document.addEventListener('keydown', e => { if (!S.live) return;
+  const k = (e.key || '').toLowerCase();
+  if (k === 'printscreen' || (e.metaKey && e.shiftKey && ['3','4','5','s'].includes(k)) || (e.ctrlKey && k === 'p') || (e.metaKey && k === 'p') || (e.key === 'S' && e.shiftKey && e.metaKey)){ e.preventDefault(); snap('محاولة تصوير الشاشة'); stop('محاولة تصوير الشاشة أو طباعتها'); } });
+document.addEventListener('keyup', e => { if (S.live && (e.key || '').toLowerCase() === 'printscreen'){ snap('محاولة تصوير الشاشة'); stop('محاولة تصوير الشاشة'); } });
+document.addEventListener('fullscreenchange', () => {
+  if (!S.live || !S.wasFs) return;
+  if (document.fullscreenElement){ clearTimeout(S.fsWarnT); hideFsBox(); return; }
+  S.flags.push('خرج من ملء الشاشة'); S.ev.push({ t: T0(), k: 'خرج من ملء الشاشة' }); snap('خروج من ملء الشاشة');
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'fsBox';
+  m.innerHTML = '<div class="box"><div class="big">⚠️</div><h2>ارجع إلى ملء الشاشة</h2><p>خرجت من ملء الشاشة. ارجع خلال <b id="fsN">١٠</b> ثوانٍ وإلا توقف اختبارك.</p><button class="btn" id="fsB">رجوع إلى ملء الشاشة</button></div>';
+  document.body.appendChild(m);
+  $('#fsB', m).onclick = () => { try { document.documentElement.requestFullscreen(); } catch(e){} };
+  let n = 10; S.fsWarnT = setInterval(() => { n--; const e = $('#fsN'); if (e) e.textContent = ar(n); if (n <= 0){ clearInterval(S.fsWarnT); hideFsBox(); stop('خرج من ملء الشاشة ولم يرجع'); } }, 1000);
+});
+function hideFsBox(){ clearInterval(S.fsWarnT); const b = $('#fsBox'); if (b) b.remove(); }
+['contextmenu', 'copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { if (S.live) e.preventDefault(); }));
+window.addEventListener('pagehide', () => { if (S.live){ S.live = false; try { navigator.sendBeacon(EXEC, new Blob([JSON.stringify({ fn: 'cSubmit', args: [S.sid, S.ans, { stop: true, reason: 'أغلق الصفحة أو حدّثها', flags: S.flags, events: S.ev }] })], { type: 'text/plain' })); } catch(e){} } });
+
+/* ========== الإنهاء ========== */
+async function finish(info){
+  if (!S.live) return; S.live = false;
+  if (info.reason !== 'انتهى الوقت' && !info.stop) snap('التسليم');
+  clearInterval(S.timer); clearInterval(S.snapT); clearTimeout(S.blurT); hideFsBox(); hideWarn(); stopCamera(); exitFs();
+  $('#app').innerHTML = '<div class="wrap"><div class="card" style="text-align:center;margin-top:30vh"><div class="trophy">⏳</div><h2>جارٍ تسجيل إجاباتك…</h2></div></div>';
+  let r = null, err = '';
+  for (let i = 0; i < 3 && !r; i++){ try { r = await api('cSubmit', S.sid, S.ans, Object.assign({ flags: S.flags, events: S.ev }, info)); } catch(e){ err = e.message; await new Promise(z => setTimeout(z, 1500)); } }
+  if (!r){ $('#app').innerHTML = '<div class="wrap"><div class="card" style="text-align:center"><h2>تعذّر الإرسال</h2><p>' + esc(err) + '</p><p class="small">لا تغلق الصفحة، واضغط إعادة المحاولة.</p><button class="btn" id="re">إعادة المحاولة</button></div></div>'; $('#re').onclick = () => { S.live = true; finish(info); }; return; }
+  const stopped = r.status === 'stopped';
+  $('#app').innerHTML = '<div class="wrap"><div class="card" style="text-align:center;margin-top:8vh">' +
+    (stopped ? '<div class="big">🛑</div><h2>أُوقف اختبارك</h2><p>السبب: <b>' + esc(info.reason || '') + '</b></p><p class="small">سُجّلت إجاباتك حتى لحظة الإيقاف.</p>'
+      : '<div class="trophy">🏆</div><h2>أحسنت! سُلّم اختبارك</h2>' + (info.reason === 'انتهى الوقت' ? '<p class="small">انتهى الوقت فسُلّم تلقائيًا.</p>' : '')) +
+    '<p style="margin:14px 0 0">درجتك</p><div class="score">' + ar(r.score) + ' / ' + ar(r.max) + '</div><p class="small">أجبت عن ' + ar(r.answered) + ' سؤالًا</p>' +
+    '<p>يُعلن البطل الفائز بجائزة <b>' + esc(INFO.prize) + '</b> بعد انتهاء المسابقة. بالتوفيق! 🌟</p></div></div>';
+}
+
+/* ========== البدء ========== */
+intro();
+api('cInfo').then(i => { INFO = Object.assign(INFO, i); if (i.now) INFO.skew = i.now - Date.now(); if (!S.live && !S.sid){ const nm = $('#nm') ? $('#nm').value : '', ph = $('#ph') ? $('#ph').value : '', ok = $('#ok') && $('#ok').checked; intro(); $('#nm').value = nm; $('#ph').value = ph; $('#ok').checked = ok; $('#nm').dispatchEvent(new Event('input')); } }).catch(() => {});
+</script>
+</body>
+</html>
